@@ -52,7 +52,7 @@ When two cubes touch, their front bands press together and their back bands pres
 | Part | Notes |
 |---|---|
 | PLA filament | Any color for the cube bodies and bezels. White PLA for the lithophanes |
-| Neodymium disc magnets, 3/16" × 1/16" (4.76 × 1.59 mm), N52 | 24 per cube: 16 on the side faces, 4 on the front corners, 4 in the bezel. 144 total, so buy a 250-pack |
+| Neodymium disc magnets, 3/16" × 1/16" (4.76 × 1.59 mm), N35–N52 | 24 per cube: 16 on the side faces, 4 on the front corners, 4 in the bezel. 144 total, so buy a 250-pack |
 | 5 V USB COB LED strip with dimmer | 8.5 cm per cube. The power cube keeps the piece attached to the USB cable |
 | 22 AWG solid tinned copper bus wire (bare) | About 5 m. Forms the inside rings |
 | Copper foil tape with conductive adhesive, about 6 mm wide | For the outside bands |
@@ -81,11 +81,16 @@ The script expects ItsLitho's flat-panel STL layout (thickness along X); other g
 
 ## Assembly
 
-1. **Wire the rings.** Thread bare bus wire through the angled holes in each pocket to form a front ring and a back ring. Start the two rings on opposite sides of the cube so their joints are far apart. Twist the ends together and solder the joint.
+1. **Wire the rings.**
+   - **Front ring:** thread bare bus wire through the 16 closed eyelets on the inside walls (4 per wall). The front magnet pockets are plain seats, so this wire never comes out of the cube.
+   - **Back ring:** thread wire through the angled holes in the back row of magnet pockets, so it's exposed in each back pocket.
+   - Start the two rings on opposite sides of the cube so their joints are far apart. Twist the ends together and solder each joint.
 2. **Add the LED strip.** Cut an 8.5 cm piece (cut only at the copper pad pairs), stick it horizontally on the inside back wall, and solder **5V+ to the front ring** and **GND to the back ring**. For the power cube, use the piece still attached to the USB cable and route the cable out through the notch.
 3. **Test before going further.** Touch jumper wires from the power cube's rings to each cube's rings. Every cube should light.
 4. **Glue in the magnets** using the polarity map below. Keep glue on the pocket walls only.
-5. **Add the copper bands.** Wrap one band around the four side faces over the front row of magnets and one over the back row, at least 5 mm apart. Connect each band to the ring under it. I ran a strip of copper tape from the front ring around to the outside for the front band, and brought a wire out from the back ring and taped the band over it for the back band.
+5. **Add the copper bands.** Wrap one band around the four side faces over the front row of magnets and one over the back row, at least 5 mm apart. Connect each band to its ring (every cube gets both junctions):
+   - **Front:** run a strip of copper tape from the front ring, over the front edge of the cube, to the front band. The bezel covers the front edge, so the strip is hidden.
+   - **Back:** in one back pocket, push a short wire into the wire hole so it touches the exposed back ring, bring it out of the pocket, and tape the back band over it. The magnet still fits in that pocket on top.
 6. **Press every band down hard**, especially over the junctions. Conductive adhesive only conducts where it's firmly pressed.
 7. **Seat the lithophane** in the bezel and snap the bezel onto the front corners.
 
@@ -106,11 +111,20 @@ With this map, any face of one cube attracts the matching face of another, in ev
 
 **Easier than dotting every magnet:** keep one dotted "reference" magnet. Snap each new magnet onto its dotted face; the new magnet's outward face is now its dot face.
 
+### About the magnets
+
+The magnets don't carry any current. Their job is to hold the cubes together and press the copper bands into firm contact, so stay with neodymium; ceramic magnets are too weak. I used N52, which is very strong. Running the copper bands over the magnets holds them in place and takes the edge off their pull. A cheaper, weaker grade like N35–N42 also works. Four magnets per face (two per band) means a cube can connect with just half a face touching, which allows offset formations like the staircase.
+
 ## Power
 
 5 V COB strips like this draw roughly 0.1–0.2 A per 8.5 cm piece (estimate; check your strip's W/m rating), so all 6 cubes need about 1 A. A 2 A charger leaves plenty of headroom.
 
 The junction where the power cube's ring connects to its outside band carries the current for every other cube, so build that one carefully: use a single layer of adhesive, lay 2–3 cm of flattened wire under the band, and press it down hard.
+
+## Versions
+
+- **Current files:** the front ring runs through eyelets inside the cube, so the front magnet pockets are plain seats. Easier to wire. **I haven't printed this version yet.**
+- **[`v1-as-built`](../../tree/v1-as-built):** the exact files used for the cubes in the photos. Both rings run through the magnet pockets.
 
 ## Lessons learned
 
