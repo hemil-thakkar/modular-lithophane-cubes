@@ -18,8 +18,6 @@ HOLE_ANG = 35.0   # wire-hole angle from the wall surface (degrees)
 POS = (25.0, 75.0)                 # along-face positions
 ROWS = (12.0, BODY_D - 12.0)       # front / back rows (y)
 LET_H, LET_D = 12.0, 0.5
-EYE_U = (15.0, 85.0)               # front-ring eyelet positions along each inner wall (2 per wall)
-EYE_D, EYE_H = 1.6, 4.0            # eyelet hole diameter, how far it sticks out of the wall
 
 
 def pocket_tool(origin, normal, xdir, depth):
@@ -41,30 +39,6 @@ def pocket_tool(origin, normal, xdir, depth):
         cyl = cq.Solid.makeCylinder(HOLE_D / 2, 12.0, start, d)
         tool = tool.union(cq.Workplane(pl).add(cyl))
     return tool
-
-
-def plain_pocket(origin, normal, depth):
-    """Magnet seat only, no wire groove or holes (front row: wire runs inside)."""
-    return cq.Workplane(cq.Plane(origin=origin, normal=normal)).circle(MAG_D / 2).extrude(-depth)
-
-
-def eyelets():
-    """Closed-loop wire guides for the front ring, 2 per inner wall at y = ROWS[0].
-    Built for the top wall, then rotated about the cube's Y axis onto the other 3.
-    Back side is a 45 deg wedge so it prints without supports (body prints back-down)."""
-    y, top = ROWS[0], S - WALL
-    one = None
-    for u in EYE_U:
-        wedge = (cq.Workplane("YZ").workplane(offset=u - 2)
-                 .polyline([(y - 2, top), (y - 2, top - EYE_H), (y + 2, top - EYE_H),
-                            (y + 2 + EYE_H, top)]).close().extrude(4))
-        hole = cq.Solid.makeCylinder(EYE_D / 2, 6, cq.Vector(u - 3, y, top - 2), cq.Vector(1, 0, 0))
-        e = wedge.cut(cq.Workplane().add(hole))
-        one = e if one is None else one.union(e)
-    out = one
-    for ang in (90, 180, 270):
-        out = out.union(one.rotate((50, 0, 50), (50, 1, 50), ang))
-    return out
 
 
 def text_tool(origin, normal, xdir, txt, h=LET_H):
@@ -91,20 +65,13 @@ def body(power=False):
         pl = cq.Plane(origin=(x, 0, z), xDir=(1, 0, 0), normal=(0, -1, 0))
         b = b.cut(cq.Workplane(pl).circle(MAG_D_CORNER / 2).extrude(-1.7))
 
-    b = b.union(eyelets())
     tools = []
-    fy, by = ROWS
-    for p in POS:
-        # front row: plain magnet seats (front ring runs through the eyelets inside)
-        tools.append(plain_pocket((p, fy, S), (0, 0, 1), DEPTH_PROUD))     # top
-        tools.append(plain_pocket((p, fy, 0), (0, 0, -1), DEPTH_RECESS))   # bottom
-        tools.append(plain_pocket((S, fy, p), (1, 0, 0), DEPTH_PROUD))     # right
-        tools.append(plain_pocket((0, fy, p), (-1, 0, 0), DEPTH_RECESS))   # left
-        # back row: wire still threads through the pockets (back junction needs it exposed)
-        tools.append(pocket_tool((p, by, S), (0, 0, 1), (1, 0, 0), DEPTH_PROUD))
-        tools.append(pocket_tool((p, by, 0), (0, 0, -1), (1, 0, 0), DEPTH_RECESS))
-        tools.append(pocket_tool((S, by, p), (1, 0, 0), (0, 0, 1), DEPTH_PROUD))
-        tools.append(pocket_tool((0, by, p), (-1, 0, 0), (0, 0, 1), DEPTH_RECESS))
+    for y in ROWS:
+        for p in POS:
+            tools.append(pocket_tool((p, y, S), (0, 0, 1), (1, 0, 0), DEPTH_PROUD))   # top
+            tools.append(pocket_tool((p, y, 0), (0, 0, -1), (1, 0, 0), DEPTH_RECESS)) # bottom
+            tools.append(pocket_tool((S, y, p), (1, 0, 0), (0, 0, 1), DEPTH_PROUD))   # right
+            tools.append(pocket_tool((0, y, p), (-1, 0, 0), (0, 0, 1), DEPTH_RECESS)) # left
     yc = BODY_D / 2
     tools += [
         arrow_tool((50, BODY_D, 72), (0, 1, 0), (-1, 0, 0)),
