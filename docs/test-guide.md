@@ -6,7 +6,7 @@ Tests 2–4 are much easier with a **multimeter**, but each one also has a no-me
 
 | Test | When | What it proves |
 |---|---|---|
-| [1. Magnet fit](#test-1-magnet-fit-coupons) | Before printing the cube bodies | Magnets fit your printer's pockets |
+| [1. Magnet fit](#test-1-magnet-fit-coupons) (optional) | Before printing the cube bodies | Magnets fit your printer's pockets |
 | [2. Rings and strip](#test-2-rings-and-strip-one-cube-before-magnets) | After build step 8, before magnets | Each cube's wiring is right |
 | [3. Bands and junctions](#test-3-bands-and-junctions-one-cube) | After build step 11 | Power gets from the rings to the outside bands |
 | [4. Two cubes](#test-4-two-cubes-every-face) | After the first two cubes are finished | Cube-to-cube connection works on every face |
@@ -40,6 +40,8 @@ You only need two modes.
 ---
 
 ## Test 1: Magnet fit (coupons)
+
+**Optional.** The coupons are only for testing magnet fit. They aren't part of the build, and you can skip this test and print the cube bodies directly.
 
 **When:** before printing any cube bodies.
 **You need:** the fit-coupon plate from `test-coupons/` (pocket diameters 5.0, 5.1, 5.2 and 5.3 mm, each with a shallow "P" column and a deeper "R" column), 2–4 magnets.

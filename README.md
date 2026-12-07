@@ -42,7 +42,7 @@ The bezel (front frame) is the same in both.
 
 | Folder | Contents |
 |---|---|
-| `test-coupons/` | Small plates to check magnet fit on your printer before printing cubes, plus the script that makes them |
+| `test-coupons/` | **Optional.** Small test plates to check magnet fit on your printer before printing cubes, plus the script that makes them. Not part of the build. |
 | `lithophanes/` | `fix_border.py`: makes the 3 mm border of an ItsLitho lithophane solid so it sits flat in the bezel |
 | `docs/images/` | Diagrams used in the guides |
 

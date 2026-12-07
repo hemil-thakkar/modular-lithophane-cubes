@@ -79,10 +79,10 @@ If you want the safest choice, use **v1**. If you're comfortable being the first
 | Power cube body | 1 | (1 cube only) | `cube_body_power.stl`. Same as a regular body plus a cable notch in the back wall. |
 | Bezel | 6 | 1 | `bezel.stl` (same file in v1 and v2) |
 | Lithophane panels | 6 or more | 1 | 86 × 86 mm. Print a couple of spares to swap in. |
-| Neodymium disc magnets, 3/16" × 1/16" (4.76 × 1.59 mm) | 144 | 24 | 16 on the side faces, 4 on the front corners of the body, 4 in the bezel. A 250-pack gives you plenty of spares. N52 is what I used; N35–N42 also works and is cheaper. Don't use ceramic (ferrite) magnets: they're too weak to press the bands together. |
-| 5 V USB COB LED strip with an inline dimmer/switch | about 55 cm | 8.5 cm | Warm white looks best through lithophanes. "COB" strips give an even glow with no visible dots. Must be the **5 V USB** type. |
-| Bare solid tinned copper bus wire, 22 AWG | about 5 m | about 75 cm | Bare (no insulation), solid (one strand), "tinned" (silver colored). |
-| Copper foil tape with conductive adhesive, about 6 mm wide | about 3 m | about 45 cm | For the outside bands and the front junction. If yours is wider, cut it down with scissors. |
+| Neodymium disc magnets, 3/16" × 1/16" (4.76 × 1.59 mm) | 144 | 24 | 16 on the side faces, 4 on the front corners of the body, 4 in the bezel. I used [Total Element N52, 250-pack](https://totalelement.com/products/3-16-x-1-16-inch-neodymium-rare-earth-disc-magnets-n48-150-pack) (pick N52 and 250 on that page), which leaves plenty of spares. A weaker grade like N35–N42 should also work and is cheaper, but I haven't tested it. Don't use ceramic (ferrite) magnets: they're too weak to press the bands together. |
+| 5 V USB COB LED strip with an inline dimmer/switch | about 55 cm | 8.5 cm | I used [this BTF-LIGHTING FCOB strip](https://www.amazon.com/dp/B0GSZG1P6S) in warm white. "COB" strips give an even glow with no visible dots. If you buy a different one, it must be the **5 V USB** type: 12 V and 24 V strips won't light from USB. |
+| Bare solid tinned copper bus wire, 22 AWG | about 5 m | about 75 cm | I used [this 22 AWG bus wire](https://www.amazon.com/dp/B00B8866BA). It must be bare (no insulation), solid (one strand) and tinned (silver colored). |
+| Copper foil tape with conductive adhesive, about 6 mm wide | about 3 m | about 45 cm | For the outside bands and the front junction. [Adafruit's 6 mm tape](https://www.adafruit.com/product/1128) is the right width. Wider tape works too; cut it down with scissors. |
 | Super glue, **gel** type | 1 tube | | Gel stays where you put it. Thin super glue creeps onto contacts and insulates them. |
 | Solder (rosin core) | a little | 4 joints | 63/37 leaded is easiest to use, if your space allows it. Lead-free also works. |
 | Electrical tape | a little | | To cover solder joints. |
@@ -125,10 +125,10 @@ If you want the safest choice, use **v1**. If you're comfortable being the first
 | `cube_body_power.stl` | 1 | Back face down, open front up | Same as above |
 | `bezel.stl` | 6 | Front face down (smooth side on the plate) | 0.2 mm layers, 3 walls, 15% infill, no supports |
 | Lithophane panels | 6+ | **Standing upright** on the 86 mm edge | **White** PLA, 0.1–0.12 mm layers, **100% infill**, slow outer walls, brim to keep them standing |
-| Fit coupons (`test-coupons/`) | 1 plate | Pocket side up | Default settings |
+| Fit coupons (`test-coupons/`), **optional** | 1 plate | As laid out in the file (the coupons stand on edge, so the pockets print sideways like the cube's side faces) | Default settings |
 
 Notes:
-- **Print the fit coupons first** (test 1 in the [test guide](test-guide.md)). They take minutes and tell you if the magnets fit your printer's pockets before you spend hours on cube bodies.
+- **The fit coupons are optional.** They're only a quick test of magnet fit, not part of the cubes. Printers make small holes slightly undersized by different amounts, so if you want to be sure the magnets will fit your printer's pockets before spending hours on cube bodies, print them first (test 1 in the [test guide](test-guide.md)). Otherwise skip them.
 - **The brim matters on the bodies.** Large flat bottoms tend to lift at the corners (warp). A 5 mm brim holds them down.
 - **Never turn supports on for the bodies.** Supports inside the small pockets and wire holes are almost impossible to dig out. Some slicers add supports for the 4 small bezel-support blocks in the front corners. Those are fine to leave out; the blocks print acceptably without them.
 - **v2 eyelets** are angled underneath so they print without supports in this orientation. If you print the body in a different orientation, check them in the slicer preview.
