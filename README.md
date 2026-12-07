@@ -82,7 +82,7 @@ The script expects ItsLitho's flat-panel STL layout (thickness along X); other g
 ## Assembly
 
 1. **Wire the rings.**
-   - **Front ring:** thread bare bus wire through the 16 closed eyelets on the inside walls (4 per wall). The front magnet pockets are plain seats, so this wire never comes out of the cube.
+   - **Front ring:** thread bare bus wire through the 8 closed eyelets on the inside walls (2 per wall). The front magnet pockets are plain seats, so this wire never comes out of the cube.
    - **Back ring:** thread wire through the angled holes in the back row of magnet pockets, so it's exposed in each back pocket.
    - Start the two rings on opposite sides of the cube so their joints are far apart. Twist the ends together and solder each joint.
 2. **Add the LED strip.** Cut an 8.5 cm piece (cut only at the copper pad pairs), stick it horizontally on the inside back wall, and solder **5V+ to the front ring** and **GND to the back ring**. For the power cube, use the piece still attached to the USB cable and route the cable out through the notch.

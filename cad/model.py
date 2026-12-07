@@ -18,7 +18,7 @@ HOLE_ANG = 35.0   # wire-hole angle from the wall surface (degrees)
 POS = (25.0, 75.0)                 # along-face positions
 ROWS = (12.0, BODY_D - 12.0)       # front / back rows (y)
 LET_H, LET_D = 12.0, 0.5
-EYE_U = (15.0, 38.0, 62.0, 85.0)   # front-ring eyelet positions along each inner wall
+EYE_U = (15.0, 85.0)               # front-ring eyelet positions along each inner wall (2 per wall)
 EYE_D, EYE_H = 1.6, 4.0            # eyelet hole diameter, how far it sticks out of the wall
 
 
@@ -49,7 +49,7 @@ def plain_pocket(origin, normal, depth):
 
 
 def eyelets():
-    """Closed-loop wire guides for the front ring, 4 per inner wall at y = ROWS[0].
+    """Closed-loop wire guides for the front ring, 2 per inner wall at y = ROWS[0].
     Built for the top wall, then rotated about the cube's Y axis onto the other 3.
     Back side is a 45 deg wedge so it prints without supports (body prints back-down)."""
     y, top = ROWS[0], S - WALL
